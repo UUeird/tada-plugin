@@ -1,0 +1,8 @@
+{
+  "id": "snipshelf-4",
+  "title": "Search finds a snippet by its code, not only its title",
+  "type": "feature",
+  "status": "in-progress",
+  "note": "Needs the database from snipshelf-9 first.",
+  "tasks": []
+}

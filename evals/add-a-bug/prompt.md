@@ -4,4 +4,4 @@ max_turns: 12
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-The Save button does nothing in Safari. It works in Chrome. Put that on our tada board, sam/shed.
+The Save button does nothing in Safari. It works in Chrome. Put that on our tada board, sam/snipshelf.

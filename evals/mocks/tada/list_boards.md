@@ -1,4 +1,4 @@
 ---
 ---
 
-- "Shed", address: sam/shed, description: A small web app for planning a garden shed.
+- "Snipshelf", address: sam/snipshelf, description: A web app, API and command-line tool for saving and sharing code snippets.

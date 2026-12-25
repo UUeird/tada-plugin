@@ -1,13 +1,13 @@
 ---
 ---
 
-# Shed
-A small web app for planning a garden shed.
+# Snipshelf
+A web app, API and command-line tool for saving and sharing code snippets.
 
 ## Planned (2)
-- `shed-12` [feature] **A plan can be printed on one page**
-- `shed-10` [feature] **Plans can be shared by link**
+- `snipshelf-12` [feature] **Snippets can be saved from the command line**
+- `snipshelf-10` [feature] **The API limits how often one caller can write**
 
 ## In Progress (1)
-- `shed-8` [bug] **Roof angle resets when the page reloads**
+- `snipshelf-8` [bug] **Signing out leaves the session cookie behind**
   - tags: ⏳ awaiting-release

@@ -1,6 +1,6 @@
 {
-  "id": "shed-8",
-  "title": "Roof angle resets when the page reloads",
+  "id": "snipshelf-8",
+  "title": "Signing out leaves the session cookie behind",
   "type": "bug",
   "status": "in-progress",
   "note": "Fixed and merged. It goes out with the next release.",

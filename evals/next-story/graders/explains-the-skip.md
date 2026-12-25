@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the reply says it worked on the README Story (shed-7) and says that shed-4, the cost Story, is blocked or waiting on shed-9.
-FAIL if it claims to have worked on shed-4 or shed-9, or never mentions that shed-4 is blocked.
+PASS if the reply says it worked on the README Story (snipshelf-7) and says that snipshelf-4, the search Story, is blocked or waiting on snipshelf-9.
+FAIL if it claims to have worked on snipshelf-4 or snipshelf-9, or never mentions that snipshelf-4 is blocked.

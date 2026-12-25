@@ -1,0 +1,8 @@
+{
+  "id": "snipshelf-10",
+  "title": "The API limits how often one caller can write",
+  "type": "feature",
+  "status": "planned",
+  "note": "Refuse a caller's writes past a set number a minute, with a 429.",
+  "tasks": []
+}

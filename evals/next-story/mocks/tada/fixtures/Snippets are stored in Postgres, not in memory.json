@@ -1,0 +1,8 @@
+{
+  "id": "snipshelf-9",
+  "title": "Snippets are stored in Postgres, not in memory",
+  "type": "chore",
+  "status": "planned",
+  "note": "Snippets are lost each time the server restarts. Search needs a database index too.",
+  "tasks": []
+}

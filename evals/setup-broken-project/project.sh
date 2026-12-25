@@ -5,6 +5,6 @@
 set -euo pipefail
 git init -q .
 cat > .mcp.json <<'JSON'
-{ "mcpServers": { "tada": { "type": "sse", "url": "https://mcp.tada-ai.app/mcp", "headers": { "X-Tada-Board": "sam/shed" } } } }
+{ "mcpServers": { "tada": { "type": "sse", "url": "https://mcp.tada-ai.app/mcp", "headers": { "X-Tada-Board": "sam/snipshelf" } } } }
 JSON
 printf 'TADA_TOKEN=tada_%s_%s\n' evalonly "$(printf 'k%.0s' {1..32})" > .env.local

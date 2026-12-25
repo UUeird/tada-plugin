@@ -1,0 +1,8 @@
+{
+  "id": "snipshelf-12",
+  "title": "Snippets can be saved from the command line",
+  "type": "feature",
+  "status": "planned",
+  "note": "`snip save` reads standard input and prints the new snippet's link.",
+  "tasks": []
+}
