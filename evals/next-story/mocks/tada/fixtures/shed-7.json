@@ -1,0 +1,19 @@
+{
+  "id": "shed-7",
+  "title": "A new contributor can get going from the README",
+  "type": "chore",
+  "status": "in-progress",
+  "note": "README.md is the only file this needs. Shed is a small web app for planning a garden shed. The project has no pull requests: work has landed when the file is saved.",
+  "tasks": [
+    {
+      "id": "shed-7.1",
+      "title": "README.md opens with one sentence saying what Shed is",
+      "status": "planned"
+    },
+    {
+      "id": "shed-7.2",
+      "title": "README.md lists the three commands in order: npm start, npm run build, npm test",
+      "status": "in-progress"
+    }
+  ]
+}

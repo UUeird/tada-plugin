@@ -1,0 +1,11 @@
+{
+  "id": "shed-8",
+  "title": "Roof angle resets when the page reloads",
+  "type": "bug",
+  "status": "in-progress",
+  "note": "Fixed and merged. It goes out with the next release.",
+  "tags": [
+    "awaiting-release"
+  ],
+  "tasks": []
+}

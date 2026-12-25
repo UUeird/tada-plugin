@@ -16,6 +16,18 @@ Then run `/tada:setup` in your project.
 - **`/tada:setup`** checks a project's setup and offers to fix what's missing. Run it first, and any time something seems off.
 - **`board`** is the reference your agent reads before it edits a board.
 
+## Try it
+
+Once `/tada:setup` says all is well, ask Claude Code:
+
+- **"What should I work on next?"** It reads the board, picks the first Story In Progress
+  that isn't blocked, and starts on it. If there is none, it shows you what is at the top of
+  Planned and asks.
+- **"Add a bug to the board: the login button does nothing on Safari. Put it in
+  Planned."** It adds a Bug titled with the problem, and you see it appear on the open board.
+- **"Check this project's tada setup."** It lists what is fine and what is missing, and asks
+  before it changes anything.
+
 ## Updating
 
 In a terminal, then restart Claude Code:
@@ -33,6 +45,26 @@ turn on auto-update.
 To keep a project on one board, open that board's ⋯ menu, choose **Connect your
 agent…**, and run what it gives you. That adds the board to the project's
 `.mcp.json`, which takes over from the plugin's own connection.
+
+## If something is wrong
+
+Run `/tada:setup` first. It finds most of these.
+
+- **The tada tools are missing or ask you to sign in.** Run `/mcp`, pick tada and sign in.
+- **You just changed `.mcp.json` and nothing happened.** Restart Claude Code. You may need
+  to sign in again.
+- **It opens the wrong board, or asks which one.** Set the project's board: see
+  [One board per project](#one-board-per-project).
+- **Your board isn't found.** You may be signed in as someone else, or the board was renamed
+  or isn't shared with you. Ask "list my tada boards" to see the ones you can open.
+- **It can read the board but not change it.** Ask the board's owner for a role that can
+  edit.
+- **It can't create a board.** Pick a handle in tada first: **Getting started** in the avatar
+  menu leads there.
+
+Still stuck? [Open an issue](https://github.com/UUeird/tada-plugin/issues). Issues are
+public, so leave out tokens and anything private from your board. Report a security problem
+[privately](SECURITY.md) instead.
 
 ## What it runs, reads and sends
 

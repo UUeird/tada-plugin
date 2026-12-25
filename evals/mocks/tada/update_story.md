@@ -1,0 +1,4 @@
+---
+---
+
+Updated '{{input.title}}'.
