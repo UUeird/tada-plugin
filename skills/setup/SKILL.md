@@ -56,7 +56,9 @@ file holds no secret, so it can be committed.
 first, since removing it from the file leaves it in git's history.
 
 **Test runs, if they want them.** Only someone who can edit the board can make the
-token: in tada, **Test trends**, then **Connect test runs**. They put
+token. On a board with no test runs yet: **Test trends**, then **Connect test runs**.
+Once it has some, that button is gone: **API tokens…** in the avatar menu, then **New
+token**, with **Upload test runs** ticked and this board chosen. They put
 `TADA_TOKEN` and `TADA_TEST_RUNS_BOARD` in a gitignored `.env.local` themselves,
 both in the folder their uploader reads (the app's own, if that isn't the root).
 Never ask them to paste a token here, and never print one. The rest is at
