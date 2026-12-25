@@ -1,0 +1,11 @@
+{
+  "name": "tada",
+  "displayName": "tada",
+  "version": "0.1.0",
+  "description": "Plan with your agent on a shared tada board: connects the tada MCP server and adds the build loop.",
+  "author": { "name": "tada", "url": "https://tada-ai.app" },
+  "homepage": "https://tada-ai.app/docs/agents",
+  "privacyPolicyUrl": "https://tada-ai.app/privacy",
+  "license": "MIT",
+  "keywords": ["planning", "kanban", "mcp"]
+}

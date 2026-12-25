@@ -1,0 +1,12 @@
+{
+  "name": "tada",
+  "owner": { "name": "tada" },
+  "metadata": { "description": "The tada plugin for Claude Code" },
+  "plugins": [
+    {
+      "name": "tada",
+      "source": "./",
+      "description": "Plan with your agent on a shared tada board: connects the tada MCP server and adds the build loop."
+    }
+  ]
+}

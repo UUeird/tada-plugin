@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tada": {
+      "type": "http",
+      "url": "https://mcp.tada-ai.app/mcp"
+    }
+  }
+}
