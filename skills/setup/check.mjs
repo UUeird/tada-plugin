@@ -12,7 +12,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const SERVER_URL = "https://mcp.tada-ai.app/mcp";
@@ -22,7 +22,7 @@ const TOKEN = /tada_[A-Za-z0-9]{8}_[A-Za-z0-9]{32}/;
 
 const git = (root, args) => {
   try {
-    return execFileSync("git", ["-C", root, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    return execFileSync("git", ["-C", root, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 256 * 1024 * 1024 }).trim();
   } catch {
     return null;
   }
@@ -44,6 +44,17 @@ function envNames(path) {
   return [...readFileSync(path, "utf8").matchAll(/^\s*(?:export\s+)?([A-Z_]+)[ \t]*=[ \t]*(\S)/gm)]
     .filter(([, , first]) => first !== "#")
     .map(([, name]) => name);
+}
+
+/** The project's folders, root first: each one that holds a file git doesn't ignore,
+ *  and those above it. That reaches an app in a subfolder and skips node_modules
+ *  and build output. Outside git, only the root. */
+function projectFolders(root) {
+  const folders = new Set(["."]);
+  for (const file of (git(root, ["ls-files", "-z", "--cached", "--others", "--exclude-standard"]) ?? "").split("\0")) {
+    for (let dir = dirname(file); !folders.has(dir); dir = dirname(dir)) folders.add(dir);
+  }
+  return [...folders];
 }
 
 const header = (server, name) => Object.entries(server?.headers ?? {}).find(([k]) => k.toLowerCase() === name)?.[1];
@@ -88,15 +99,21 @@ export function check(folder, { home = homedir(), env = process.env } = {}) {
 
   // Test runs, which are optional.
   const choices = readJson(join(root, CHOICES_FILE));
-  const files = [".env.local", ".env"].map((f) => ({ f, names: envNames(join(root, f)) }));
-  const has = (key) => Boolean(env[key]) || files.some(({ names }) => names.includes(key));
-  const token = has("TADA_TOKEN");
+  // An uploader reads its own folder's env files and the shell, so a token in one
+  // folder and a board in another don't make a pair.
+  const setups = projectFolders(root).map((dir) => {
+    const files = [".env.local", ".env"].map((f) => ({ f: join(dir, f), names: envNames(join(root, dir, f)) }));
+    const from = (key) => (env[key] ? "the shell" : files.find(({ names }) => names.includes(key))?.f);
+    return { files, token: from("TADA_TOKEN"), board: from("TADA_TEST_RUNS_BOARD") };
+  });
+  const files = setups.flatMap((s) => s.files);
+  const { token, board: runsBoard } = setups.find((s) => s.token && s.board) ?? setups.find((s) => s.token || s.board) ?? {};
   if (choices === null) say("BROKEN", "test runs", `${CHOICES_FILE} isn't valid JSON`);
   else if (choices?.testRuns === false) say("OFF", "test runs", `turned off in ${CHOICES_FILE}: don't offer them`);
-  else if (!token && !has("TADA_TEST_RUNS_BOARD")) say("OFF", "test runs", "not set up. Offer them once");
-  else if (!token) say("MISSING", "test runs", "TADA_TEST_RUNS_BOARD is set, but there is no TADA_TOKEN");
-  else if (!has("TADA_TEST_RUNS_BOARD")) say("MISSING", "test runs", "TADA_TOKEN is set, but there is no TADA_TEST_RUNS_BOARD");
-  else say("OK", "test runs", "a token and a board are set");
+  else if (!token && !runsBoard) say("OFF", "test runs", "not set up. Offer them once");
+  else if (!token) say("MISSING", "test runs", `TADA_TEST_RUNS_BOARD is set in ${runsBoard}, but there is no TADA_TOKEN with it`);
+  else if (!runsBoard) say("MISSING", "test runs", `TADA_TOKEN is set in ${token}, but there is no TADA_TEST_RUNS_BOARD with it`);
+  else say("OK", "test runs", `a token and a board are set, in ${[...new Set([token, runsBoard])].join(" and ")}`);
   for (const { f, names } of files) {
     if (names.includes("TADA_TOKEN") && git(root, ["rev-parse", "--git-dir"]) && git(root, ["check-ignore", f]) === null) {
       say("BROKEN", "secrets", `${f} holds a token and git doesn't ignore it. Add it to .gitignore`);

@@ -57,7 +57,8 @@ first, since removing it from the file leaves it in git's history.
 
 **Test runs, if they want them.** Only someone who can edit the board can make the
 token: in tada, **Test trends**, then **Connect test runs**. They put
-`TADA_TOKEN` and `TADA_TEST_RUNS_BOARD` in a gitignored `.env.local` themselves.
+`TADA_TOKEN` and `TADA_TEST_RUNS_BOARD` in a gitignored `.env.local` themselves,
+both in the folder their uploader reads (the app's own, if that isn't the root).
 Never ask them to paste a token here, and never print one. The rest is at
 <https://tada-ai.app/docs/test-runs>.
 If they don't want them, write `{ "testRuns": false }` to `.claude/tada.json`, keeping
